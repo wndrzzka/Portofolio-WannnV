@@ -31,40 +31,43 @@ export default function Hero() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 mb-4 sm:mb-5">
-          <span className="inline-block bg-[#8A2BE2] text-white border-4 border-black rounded-xl px-4 sm:px-5 py-1.5 sm:py-2 font-bold text-[10px] sm:text-xs uppercase brutal-shadow-sm float-loop">
-            <i className="fas fa-microchip mr-1.5"></i>Bot Developer
+          <span className="tag float-loop">
+            <span className="tag-icon"><i className="fas fa-microchip"></i></span>
+            Bot Developer
           </span>
-          <span className="inline-block bg-[#00D26A] border-4 border-black rounded-xl px-4 sm:px-5 py-1.5 sm:py-2 font-bold text-[10px] sm:text-xs uppercase brutal-shadow-sm float-loop" style={{ animationDelay: '0.3s' }}>
-            <i className="fas fa-cake-candles mr-1.5"></i>18yo
+          <span className="tag">
+            <span className="tag-icon"><i className="fas fa-map-pin"></i></span>
+            Indonesia
           </span>
-          <span className="inline-block bg-[#FF6B35] text-white border-4 border-black rounded-xl px-4 sm:px-5 py-1.5 sm:py-2 font-bold text-[10px] sm:text-xs uppercase brutal-shadow-sm aceh-glitch">
-            <i className="fas fa-map-pin mr-1.5"></i>Aceh
-          </span>
-          <span className="inline-block bg-[#FF6B6B] text-white border-4 border-black rounded-xl px-4 sm:px-5 py-1.5 sm:py-2 font-bold text-[10px] sm:text-xs uppercase brutal-shadow-sm float-loop" style={{ animationDelay: '0.5s' }}>
-            <i className="fas fa-arrow-right-arrow-left mr-1.5"></i>Sell Telegram Acc
+          <span className="tag float-loop" style={{ animationDelay: '0.5s' }}>
+            <span className="tag-icon"><i className="fas fa-arrow-right-arrow-left"></i></span>
+            Sell Telegram Acc
           </span>
         </div>
         <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase leading-[1] tracking-tighter relative">
           <span className="typing-cursor">WannOfficial</span>
         </h1>
-        <div className="text-sm sm:text-base lg:text-lg font-bold mt-2 sm:mt-3 text-[#8A2BE2]">
+        <div className="text-sm sm:text-base lg:text-lg font-bold mt-2 sm:mt-3 text-[var(--text-sec)]">
           &lt; Bot Telegram And Automation /&gt;
         </div>
         <p className="text-xs sm:text-sm lg:text-base font-bold mt-3 sm:mt-5 max-w-md leading-relaxed" style={{ color: 'var(--text-sec)' }}>
-          Telegram Bot Developer, automating support for my business. Self-taught, WFH - Aceh.
+          Telegram Bot Developer, automating support for my business. Self-taught, WFH — Indonesia.
         </p>
-        <p className="text-[11px] sm:text-xs font-bold mt-2 uppercase tracking-wider text-[#FF6B35]">
-          <i className="fas fa-rocket mr-1.5"></i>Dream: Public Speaker &bull; Businessman &bull; Investor
+        <p className="text-[11px] sm:text-xs font-bold mt-2 uppercase tracking-wider text-[var(--text-muted)]">
+          <i className="fas fa-rocket mr-1.5 text-[var(--accent)]"></i>Dream: Public Speaker &bull; Businessman &bull; Investor
         </p>
-        <div className="flex gap-2 sm:gap-3 mt-5 sm:mt-8 flex-wrap">
-          <a href="#proyek" className="font-bold text-[10px] sm:text-xs uppercase bg-[#8A2BE2] text-white border-4 border-black rounded-xl px-5 sm:px-7 py-3 sm:py-4 brutal-shadow-sm brutal-btn flex items-center gap-1.5">
-            <i className="fas fa-folder-open"></i> View Project
+        <div className="flex flex-wrap items-center gap-3 mt-6">
+          <a href="#proyek" className="btn btn-accent">
+            <span className="btn-icon"><i className="fas fa-folder-open"></i></span>
+            View Project
           </a>
-          <a href="https://t.me/WannnKW" target="_blank" rel="noopener noreferrer" className="font-bold text-[10px] sm:text-xs uppercase bg-[var(--surface)] border-4 border-black rounded-xl px-5 sm:px-7 py-3 sm:py-4 brutal-shadow-sm brutal-btn flex items-center gap-1.5" style={{ color: 'var(--text)' }}>
-            <i className="fab fa-telegram-plane text-[#26A5E4]"></i> Telegram
+          <a href="https://t.me/WannnKW" target="_blank" rel="noopener noreferrer" className="btn btn-surface">
+            <span className="btn-icon text-[var(--accent)]"><i className="fab fa-telegram-plane"></i></span>
+            Telegram
           </a>
-          <a href="https://www.youtube.com/wannoffc" target="_blank" rel="noopener noreferrer" className="font-bold text-[10px] sm:text-xs uppercase bg-[var(--surface)] border-4 border-black rounded-xl px-5 sm:px-7 py-3 sm:py-4 brutal-shadow-sm brutal-btn flex items-center gap-1.5" style={{ color: 'var(--text)' }}>
-            <i className="fab fa-youtube text-[#FF0000]"></i> YouTube
+          <a href="https://www.youtube.com/wannoffc" target="_blank" rel="noopener noreferrer" className="btn btn-surface">
+            <span className="btn-icon text-[var(--accent)]"><i className="fab fa-youtube"></i></span>
+            YouTube
           </a>
         </div>
       </div>
@@ -91,7 +94,7 @@ export default function Hero() {
           </svg>
         </div>
 
-        <div className="w-44 h-44 sm:w-60 sm:h-60 lg:w-72 lg:h-72 rounded-xl border-4 border-black brutal-shadow bg-[#8A2BE2] relative float-loop overflow-hidden">
+        <div className="w-44 h-44 sm:w-60 sm:h-60 lg:w-72 lg:h-72 rounded-xl border-4 border-[var(--border)] brutal-shadow bg-[var(--accent)] relative float-loop overflow-hidden">
           <img
             src="https://files.catbox.moe/ce4tae"
             alt="WannOfficial"

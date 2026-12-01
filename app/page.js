@@ -8,7 +8,6 @@ import About from '@/components/About'
 import TechStack from '@/components/TechStack'
 
 import Projects from '@/components/Projects'
-import Donation from '@/components/Donation'
 import Contact from '@/components/Contact'
 import Stats from '@/components/Stats'
 import Footer from '@/components/Footer'
@@ -21,7 +20,7 @@ export default function Home() {
     setMounted(true)
 
     const saved = localStorage.getItem('theme')
-    if (!saved || saved === 'light') {
+    if (saved === 'light') {
       document.documentElement.classList.remove('dark')
     } else if (saved === 'dark') {
       document.documentElement.classList.add('dark')
@@ -58,7 +57,6 @@ export default function Home() {
         <About />
         <TechStack />
         <Projects />
-        <Donation />
         <Contact />
         <Stats />
         <Footer />

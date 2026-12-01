@@ -1,6 +1,13 @@
 'use client'
 import { useState, useEffect } from 'react'
 
+const navLinks = [
+  { href: '#tentang', label: 'Tentang' },
+  { href: '#tech', label: 'Stack' },
+  { href: '#proyek', label: 'Proyek' },
+  { href: '#kontak', label: 'Kontak' },
+]
+
 export default function Navbar() {
   const [navOpen, setNavOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
@@ -25,41 +32,58 @@ export default function Navbar() {
   return (
     <>
       {mounted && navOpen && (
-        <div className="fixed inset-0 bg-black/40 z-30 lg:hidden" onClick={() => setNavOpen(false)} />
+        <div
+          className="fixed inset-0 z-30 lg:hidden"
+          style={{ background: 'var(--ink)', opacity: 0.4 }}
+          onClick={() => setNavOpen(false)}
+        />
       )}
-      <nav className="flex items-center justify-between py-4 sm:py-6 gap-3 reveal show relative z-40">
-        <a href="#" className="flex items-center gap-2 sm:gap-3 bg-black text-white px-3 sm:px-5 py-2 sm:py-3 rounded-xl border-4 border-black brutal-shadow pulse-glow no-underline shrink-0">
-          <i className="fas fa-terminal text-sm sm:text-lg"></i>
-          <span className="font-black text-sm sm:text-lg tracking-tight">WannOfficial</span>
+      <nav className="flex items-center justify-between gap-4 py-4 sm:py-6 reveal show relative z-40">
+        <a href="#" className="flex shrink-0 items-baseline gap-2 no-underline">
+          <span className="text-lg font-black tracking-tighter text-[var(--text)] sm:text-xl">
+            Wannn
+          </span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--accent)]">
+            Official
+          </span>
         </a>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <ul
+          className={`fixed lg:static right-4 top-20 w-64 bg-[var(--surface)] border-4 border-brutal rounded-2xl brutal-shadow p-5 flex-col gap-2 list-none z-50 lg:z-auto lg:flex lg:flex-1 lg:flex-row lg:justify-center lg:items-center lg:gap-6 lg:w-auto lg:bg-transparent lg:border-0 lg:rounded-none lg:shadow-none lg:p-0 transition-all duration-200 ${mounted ? (navOpen ? 'flex' : 'hidden lg:flex') : 'hidden lg:flex'}`}
+        >
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                onClick={() => setNavOpen(false)}
+                className="block font-bold text-[11px] uppercase tracking-wide text-[var(--text-sec)] hover:text-[var(--accent)] border-b-2 border-transparent hover:border-[var(--accent)] transition-colors py-1.5 lg:py-1 text-center"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             onClick={toggleTheme}
-            className="theme-btn text-sm sm:text-base bg-[#FFD93D] dark:bg-[#2a2540] dark:text-white border-4 border-black rounded-xl px-3 sm:px-4 py-2 sm:py-3 brutal-shadow-sm brutal-btn"
+            className="btn btn-surface btn-sm w-10 h-10 !p-0"
             aria-label="Toggle theme"
           >
-            <i className="fas fa-sun dark:hidden block"></i>
-            <i className="fas fa-moon hidden dark:block"></i>
+            <span className="btn-icon text-[var(--accent)]">
+              <i className="fas fa-sun dark:hidden block"></i>
+              <i className="fas fa-moon hidden dark:block"></i>
+            </span>
           </button>
 
           <button
             onClick={() => setNavOpen(!navOpen)}
-            className="text-xl sm:text-2xl bg-black text-white px-3 sm:px-4 py-2 sm:py-3 rounded-xl border-4 border-black brutal-shadow-sm lg:hidden brutal-btn relative z-50"
+            className="btn btn-surface btn-sm w-10 h-10 !p-0 lg:hidden relative z-50"
             aria-label="Menu"
           >
-            <i className="fas fa-bars"></i>
+            <span className="btn-icon text-[var(--accent)] text-base"><i className="fas fa-bars"></i></span>
           </button>
         </div>
-
-        <ul
-          className={`fixed lg:static right-4 top-20 w-64 bg-[var(--surface)] border-4 border-brutal rounded-2xl brutal-shadow p-5 flex-col gap-2 list-none z-50 lg:z-auto lg:flex lg:flex-row lg:items-center lg:w-auto lg:bg-transparent lg:border-0 lg:rounded-none lg:shadow-none lg:p-0 transition-all duration-200 ${mounted ? (navOpen ? 'flex' : 'hidden lg:flex') : 'hidden lg:flex'}`}
-        >
-          <li><a href="#tentang" onClick={() => setNavOpen(false)} className="block font-bold text-xs uppercase bg-[#8A2BE2] text-white border-4 border-black rounded-xl px-4 sm:px-5 py-2 sm:py-3 brutal-shadow-sm brutal-btn text-center"><i className="fas fa-user mr-1.5"></i>Tentang</a></li>
-          <li><a href="#tech" onClick={() => setNavOpen(false)} className="block font-bold text-xs uppercase bg-[#00D26A] border-4 border-black rounded-xl px-4 sm:px-5 py-2 sm:py-3 brutal-shadow-sm brutal-btn text-center"><i className="fas fa-layer-group mr-1.5"></i>Stack</a></li>
-          <li><a href="#proyek" onClick={() => setNavOpen(false)} className="block font-bold text-xs uppercase bg-[#FF6B6B] text-white border-4 border-black rounded-xl px-4 sm:px-5 py-2 sm:py-3 brutal-shadow-sm brutal-btn text-center"><i className="fas fa-code-branch mr-1.5"></i>Proyek</a></li>
-          <li><a href="#kontak" onClick={() => setNavOpen(false)} className="block font-bold text-xs uppercase bg-[#FFD93D] border-4 border-black rounded-xl px-4 sm:px-5 py-2 sm:py-3 brutal-shadow-sm brutal-btn text-center"><i className="fas fa-paper-plane mr-1.5"></i>Kontak</a></li>
-        </ul>
       </nav>
     </>
   )
