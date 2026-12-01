@@ -31,7 +31,7 @@ export default function Hero() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 mb-4 sm:mb-5">
-          <span className="tag float-loop">
+          <span className="tag">
             <span className="tag-icon"><i className="fas fa-microchip"></i></span>
             Bot Developer
           </span>
@@ -39,7 +39,7 @@ export default function Hero() {
             <span className="tag-icon"><i className="fas fa-map-pin"></i></span>
             Indonesia
           </span>
-          <span className="tag float-loop" style={{ animationDelay: '0.5s' }}>
+          <span className="tag">
             <span className="tag-icon"><i className="fas fa-arrow-right-arrow-left"></i></span>
             Sell Telegram Acc
           </span>
@@ -95,11 +95,18 @@ export default function Hero() {
         </div>
 
         <div className="w-44 h-44 sm:w-60 sm:h-60 lg:w-72 lg:h-72 rounded-xl border-4 border-[var(--border)] brutal-shadow bg-[var(--accent)] relative float-loop overflow-hidden">
-          <img
-            src="https://files.catbox.moe/ce4tae"
-            alt="WannOfficial"
-            className="w-full h-full object-cover rounded-[inherit]"
-          />
+          <picture className="block w-full h-full">
+            <source srcSet="/avatar.webp" type="image/webp" />
+            <img
+              src="/avatar.jpg"
+              alt="Wannn Official"
+              width="576"
+              height="576"
+              decoding="async"
+              fetchpriority="high"
+              className="w-full h-full object-cover rounded-[inherit]"
+            />
+          </picture>
         </div>
       </div>
     </section>

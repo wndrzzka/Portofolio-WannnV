@@ -78,10 +78,13 @@ export default function Navbar() {
 
           <button
             onClick={() => setNavOpen(!navOpen)}
-            className="btn btn-surface btn-sm w-10 h-10 !p-0 lg:hidden relative z-50"
-            aria-label="Menu"
+            className="btn btn-accent btn-sm w-10 h-10 !p-0 lg:hidden relative z-50"
+            aria-label={navOpen ? 'Tutup menu' : 'Buka menu'}
+            aria-expanded={navOpen}
           >
-            <span className="btn-icon text-[var(--accent)] text-base"><i className="fas fa-bars"></i></span>
+            <span className="btn-icon text-[var(--accent-ink)] text-base">
+              <i className={navOpen ? 'fas fa-xmark' : 'fas fa-bars'}></i>
+            </span>
           </button>
         </div>
       </nav>
